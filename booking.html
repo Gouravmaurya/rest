@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Elysian Restaurant - Reserve your table and secure a memorable fine dining experience.">
+    <title>Reservations | Elysian</title>
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        /* Specific background for booking page */
+        .booking-hero {
+            background: url('https://images.unsplash.com/photo-1559339352-11d035aa65de?q=80&w=1974&auto=format&fit=crop') center/cover no-repeat;
+            position: relative;
+            padding-top: 100px; /* Accounts for fixed header */
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .booking-hero::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(to right, rgba(10,10,12,0.9), rgba(10,10,12,0.6));
+        }
+
+        .booking-content-container {
+            position: relative;
+            z-index: 2;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .booking-info h1 {
+            font-size: 4.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .booking-info p {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            max-width: 450px;
+        }
+        
+        .booking-info ul {
+            margin-top: 2rem;
+        }
+
+        .booking-info li {
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: var(--text-main);
+        }
+
+        .booking-info li span {
+            color: var(--accent-gold);
+            font-size: 1.2rem;
+        }
+
+        @media (max-width: 900px) {
+            .booking-content-container {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+                padding-top: 4rem;
+                padding-bottom: 4rem;
+            }
+            .booking-info h1 {
+                font-size: 3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header Navigation -->
+    <header class="scrolled">
+        <div class="container nav-container">
+            <a href="index.html" class="logo">ELY<span>SIAN</span></a>
+            
+            <nav class="nav-links">
+                <a href="index.html">Home</a>
+                <a href="menu.html">Menu</a>
+                <a href="booking.html" class="active">Reservations</a>
+            </nav>
+            
+            <div class="mobile-toggle">&#9776;</div>
+        </div>
+    </header>
+
+    <!-- Booking Hero / Layout -->
+    <section class="booking-hero">
+        <div class="container booking-content-container">
+            
+            <!-- Information Side -->
+            <div class="booking-info reveal">
+                <span class="section-subtitle">Reserve a Table</span>
+                <h1>Secure Your Experience</h1>
+                <p>Due to limited seating and a commitment to exceptional service, reservations are highly recommended. We accept bookings up to 60 days in advance.</p>
+                
+                <ul>
+                    <li><span>&#9742;</span> Priority Booking Line: (555) 123-4567</li>
+                    <li><span>&#9993;</span> Private Events: events@elysian.com</li>
+                    <li><span>&#9851;</span> Dress Code: Elegant Smart Casual</li>
+                </ul>
+            </div>
+
+            <!-- Form Side (Glassmorphism) -->
+            <div class="glass booking-form-wrapper reveal" style="transition-delay: 0.2s; padding: 3rem;">
+                <h3 style="font-family: var(--font-heading); font-size: 2rem; margin-bottom: 1.5rem; text-align: center;">Make a Reservation</h3>
+                <form action="#" method="POST" onsubmit="event.preventDefault(); alert('Reservation submitted successfully. We will contact you to confirm.');">
+                    <div class="form-grid" style="gap: 1.5rem; margin-bottom: 1.5rem;">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" placeholder="John Doe" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" placeholder="john@example.com" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <input type="tel" id="phone" placeholder="(555) 000-0000" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="guests">Number of Guests</label>
+                            <select id="guests" required>
+                                <option value="1">1 Person</option>
+                                <option value="2" selected>2 People</option>
+                                <option value="3">3 People</option>
+                                <option value="4">4 People</option>
+                                <option value="5">5 People</option>
+                                <option value="6">6 People</option>
+                                <option value="large">7+ (Large Party)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="booking-date">Date</label>
+                            <input type="date" id="booking-date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">Time</label>
+                            <select id="time" required>
+                                <option value="17:00">5:00 PM</option>
+                                <option value="17:30">5:30 PM</option>
+                                <option value="18:00">6:00 PM</option>
+                                <option value="18:30">6:30 PM</option>
+                                <option value="19:00" selected>7:00 PM</option>
+                                <option value="19:30">7:30 PM</option>
+                                <option value="20:00">8:00 PM</option>
+                                <option value="20:30">8:30 PM</option>
+                                <option value="21:00">9:00 PM</option>
+                            </select>
+                        </div>
+                        <div class="form-group full-width">
+                            <label for="requests">Special Requests</label>
+                            <textarea id="requests" rows="3" placeholder="Dietary restrictions, allergies, or special occasions..."></textarea>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary" style="width: 100%; text-align: center;">Confirm Reservation</button>
+                </form>
+            </div>
+            
+        </div>
+    </section>
+
+    <!-- Scripts -->
+    <script src="js/main.js"></script>
+</body>
+</html>
